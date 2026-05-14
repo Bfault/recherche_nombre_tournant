@@ -1,0 +1,139 @@
+\documentclass[a4paper, 11pt]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{cancel}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+\usepackage{titlesec}
+
+\titleformat{\section}
+  {\normalfont\normalsize\filcenter}
+  {\thesection.}
+  {0.5em}
+  {\textsc}
+
+\begin{document}
+
+\author{Lorenzo Carrascosa}
+\title{}
+
+\begin{center}
+    \vspace*{1cm}
+
+    \textbf{\MakeUppercase{Les nombres tournants et leurs longueurs}} \par
+
+    \vspace{0.5cm}
+
+    \textsc{\MakeUppercase{Lorenzo Carrascosa}} \par
+    
+    \vspace{1cm}
+\end{center}
+
+\section{Introduction}
+
+On peut observer un phénomène intéressant chez certaines multiplications, par exemple
+\[ 128 205 \times 4 = 512 820 \] où l'on peut remarquer que le produit est une permutation circulaire du nombre multiplié.
+Dans ce rapport, nous étudierons ce phénomène, que nous appelerons "nombres tournants".
+
+La construction d'un tel nombre est relativement intuitive, il suffit de commencer par un chiffre des unités et un nombre multipliant, puis de calculer
+leur produit et de mettre le résultat à gauche du chiffre des unités, et ainsi de suite jusqu'à ce que l'on retrouve le chiffre des unités de départ.
+\begin{center}
+
+\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth, node distance=2cm]
+
+\node (calcul1) {
+    \sffamily
+    \begin{tabular}{r@{\quad}c}
+    &5 \\
+    $\times$& 4 \\ \hline
+    &0 \\
+    \scriptsize 2& \\
+\end{tabular}
+};
+
+\node (calcul2) [right of=calcul1, xshift=1.5cm] {
+    \sffamily
+    \begin{tabular}{r@{\quad}cc}
+    & 0 & 5 \\
+    $\times$&& 4 \\ \hline
+    & 2 & 0 \\
+    & \cancel{\scriptsize 2}& \\
+\end{tabular}
+};
+
+\node (calcul3) [right of=calcul2, xshift=2cm] {
+    \sffamily
+    \begin{tabular}{r@{\quad}ccc}
+    & 2 & 0 & 5 \\
+    $\times$ &&& 4 \\ \hline
+    & 8 & 2 & 0 \\
+    && \cancel{\scriptsize 2}& \\
+\end{tabular}
+};
+
+\node (calcul4) [right of=calcul3, xshift=2.5cm] {
+    \sffamily
+    \begin{tabular}{r@{\quad}cccc}
+    & 8 & 2 & 0 & 5 \\
+    $\times$ &&&& 4 \\ \hline
+    & 2 & 8 & 2 & 0 \\
+    \scriptsize 3&& \cancel{\scriptsize 2}& \\
+\end{tabular}
+};
+
+\node (calcul5) [below of=calcul4, yshift=-2cm] {
+    \sffamily
+    \begin{tabular}{r@{\quad}ccccc}
+    &2& 8 & 2 & 0 & 5 \\
+    $\times$ &&&&& 4 \\ \hline
+    &1& 2 & 8 & 2 & 0 \\
+    \scriptsize 1&\cancel{\scriptsize 3}&&& \cancel{\scriptsize 2}& \\
+\end{tabular}
+};
+
+\node (calcul6) [left of=calcul5, xshift=-5cm] {
+    \sffamily
+    \begin{tabular}{r@{\quad}cccccc}
+    &1&2& 8 & 2 & 0 & 5 \\
+    $\times$ &&&&&& 4 \\ \hline
+    &5&1& 2 & 8 & 2 & 0 \\
+    &\cancel{\scriptsize 1}&\cancel{\scriptsize 3}&&& \cancel{\scriptsize 2}& \\
+\end{tabular}
+};
+
+% --- LA FLÈCHE ENTRE LES DEUX ---
+\draw[->, thick] (calcul1) -- (calcul2);
+\draw[->, thick] (calcul2) -- (calcul3);
+\draw[->, thick] (calcul3) -- (calcul4);
+\draw[->, thick] (calcul4) -- (calcul5);
+\draw[->, thick] (calcul5) -- (calcul6);
+
+\end{tikzpicture}
+\end{center}
+
+On peut transcrire ce processus en un algorithme, et examiner plus globalement de telles couples de nombres.
+
+\begin{figure}[htbp]
+    \centering
+    
+    \includegraphics[width=0.45\textwidth]{../python/mul4.png} 
+    \hfill
+    \includegraphics[width=0.45\textwidth]{../python/mul10.png}
+    
+    \vspace{0.5cm}
+    
+    \includegraphics[width=1\textwidth]{../python/mul5.png}
+    
+    \caption{Résultats des générations pour les chiffres des unités de 1 à 9, et les multipliants 4, 5 et 10.}
+    \label{fig:montage_images}
+\end{figure}
+
+\end{document}
