@@ -5,10 +5,12 @@
 \usepackage[T1]{fontenc}
 
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{cancel}
 \usepackage{tikz}
 \usepackage{graphicx}
 \usepackage{subcaption}
+\usepackage{float}
 
 \usepackage{titlesec}
 
@@ -119,9 +121,16 @@ leur produit et de mettre le résultat à gauche du chiffre des unités, et ains
 \end{tikzpicture}
 \end{center}
 
-On peut transcrire ce processus en un algorithme, et examiner plus globalement de telles couples de nombres.
+On peut transcrire ce processus en un algorithme, et examiner plus globalement de telles couples de nombres. (voir figure \ref{fig:montage_images})
 
-\begin{figure}[htbp]
+On constate que la longueur de ces nombres tournants a l'air d'être identique pour un même multipliant, à quelques exceptions près comme le chiffre des unités 7 pour le multipliant 5,
+qui a une longueur de 6 au lieu de 42.
+
+De plus, on peut remarquer que les zéros non significatifs peuvent être pris en compte, par exemple pour le multipliant 10.
+
+A partir de là, nous nous concentrerons sur les longueurs de ces nombres tournants et nous considérerons que les zéros non significatifs sont permis pour ne pas être limités à des nombres tournants de multipliant strictement inférieurs à 10.
+
+\begin{figure}[H]
     \centering
     
     \includegraphics[width=0.45\textwidth]{../python/mul4.png} 
@@ -135,5 +144,41 @@ On peut transcrire ce processus en un algorithme, et examiner plus globalement d
     \caption{Résultats des générations pour les chiffres des unités de 1 à 9, et les multipliants 4, 5 et 10.}
     \label{fig:montage_images}
 \end{figure}
+
+\section{Définitions}
+
+On pourra définir un nombre tournant de multipliant $m$ de la façon suivante :
+
+Soit $x, m \in \mathbb{N}^*$. On dit que $x$ est un nombre tournant de multipliant $m$ s'il existe $k \in \mathbb{N}^*$ tel que
+$$
+m \times x = \overline{a_k a_1 a_2 \dots a_{k-1}}
+$$
+\indent où $x = \overline{a_1 a_2 \dots a_k}$ (la concaténation).
+
+\vspace{0.5cm}
+
+On pourra aussi définir la longueur d'un nombre tournant de multipliant $m$ comme étant le plus petit entier $k$ tel que
+$$
+m \times x = \overline{a_k a_1 a_2 \dots a_{k-1}}
+$$
+\indent où $x = \overline{a_1 a_2 \dots a_k}$.
+
+\vspace{0.2cm}
+
+il y a deux points à noter dans cette définition : d'une part, on pourrait penser que la longueur d'un nombre tournant de multipliant $m$ est simplement le nombre de chiffres de $x$, mais comme on compte les zéros non significatifs, on peut aussi considérer que $x$ a des zéros à gauche, et ainsi la longueur de $x$ peut être plus grande que le nombre de chiffres de $x$ (voir exemple de $m=10$).
+
+\vspace{0.2cm}
+
+De plus, on ajoute la condition que $k$ doit être le plus petit entier vérifiant l'égalité car on peut concatenner un nombre tournant plusieurs fois avec lui même, et il restera un nombre tournant.
+
+\vspace{0.5cm}
+
+La définition d'un nombre $m$-tournant est indépendante de la base utilisée mais est arithmétiquement compliqué à utiliser, une autre définition plus utilisable sera elle bien dépendante de la base, et sera la suivante :
+
+Soit $x, m, b \in \mathbb{N}^*$ avec $b \geq 2$. On dit que $x$ est un nombre tournant de multipliant $m$ dans la base $b$ si
+$$
+x \times m = d \times b^{l-1} + \dfrac{x - d}{b}
+$$
+\indent où $l$ est la longueur de $x$ dans la base $b$, et $d \in \{0, 1, \dots, b-1\}$ est le chiffre des unités de $x$ dans la base $b$.
 
 \end{document}
