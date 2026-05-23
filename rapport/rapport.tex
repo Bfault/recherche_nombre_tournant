@@ -43,7 +43,9 @@ On peut observer un phénomène intéressant chez certaines multiplications, par
 \[ 128 205 \times 4 = 512 820 \] où l'on peut remarquer que le produit est une permutation circulaire du nombre multiplié.
 Dans ce rapport, nous étudierons ce phénomène, que nous appelerons "nombres tournants".
 
-La construction d'un tel nombre est relativement intuitive, il suffit de commencer par un chiffre des unités et un nombre multipliant, puis de calculer
+\vspace{1cm}
+
+La construction d'un tel nombre est relativement intuitive, il suffit de commencer par un chiffre des unités et un facteur, puis de calculer
 leur produit et de mettre le résultat à gauche du chiffre des unités, et ainsi de suite jusqu'à ce que l'on retrouve le chiffre des unités de départ.
 \begin{center}
 
@@ -123,12 +125,12 @@ leur produit et de mettre le résultat à gauche du chiffre des unités, et ains
 
 On peut transcrire ce processus en un algorithme, et examiner plus globalement de telles couples de nombres. (voir figure \ref{fig:montage_images})
 
-On constate que la longueur de ces nombres tournants a l'air d'être identique pour un même multipliant, à quelques exceptions près comme le chiffre des unités 7 pour le multipliant 5,
+On constate que la longueur de ces nombres tournants a l'air d'être identique pour un même facteur, à quelques exceptions près comme le chiffre des unités 7 pour le facteur 5,
 qui a une longueur de 6 au lieu de 42.
 
-De plus, on peut remarquer que les zéros non significatifs peuvent être pris en compte, par exemple pour le multipliant 10.
+De plus, on peut remarquer que les zéros non significatifs peuvent être pris en compte, par exemple pour le facteur 10.
 
-A partir de là, nous nous concentrerons sur les longueurs de ces nombres tournants et nous considérerons que les zéros non significatifs sont permis pour ne pas être limités à des nombres tournants de multipliant strictement inférieurs à 10.
+A partir de là, nous nous concentrerons sur les longueurs de ces nombres tournants et nous considérerons que les zéros non significatifs sont permis pour ne pas être limités à des nombres tournants de facteur strictement inférieurs à 10.
 
 \begin{figure}[H]
     \centering
@@ -141,15 +143,15 @@ A partir de là, nous nous concentrerons sur les longueurs de ces nombres tourna
     
     \includegraphics[width=1\textwidth]{../python/mul5.png}
     
-    \caption{Résultats des générations pour les chiffres des unités de 1 à 9, et les multipliants 4, 5 et 10.}
+    \caption{Résultats des générations pour les chiffres des unités de 1 à 9, et les facteurs 4, 5 et 10.}
     \label{fig:montage_images}
 \end{figure}
 
 \section{Définitions}
 
-On pourra définir un nombre tournant de multipliant $m$ de la façon suivante :
+On pourra définir un nombre tournant de facteur $m$ de la façon suivante :
 
-Soit $x, m \in \mathbb{N}^*$. On dit que $x$ est un nombre tournant de multipliant $m$ s'il existe $k \in \mathbb{N}^*$ tel que
+Soit $x, m \in \mathbb{N}^*$. On dit que $x$ est un nombre tournant de facteur $m$ s'il existe $k \in \mathbb{N}^*$ tel que
 $$
 m \times x = \overline{a_k a_1 a_2 \dots a_{k-1}}
 $$
@@ -157,7 +159,7 @@ $$
 
 \vspace{0.5cm}
 
-On pourra aussi définir la longueur d'un nombre tournant de multipliant $m$ comme étant le plus petit entier $k$ tel que
+On pourra aussi définir la longueur d'un nombre tournant de facteur $m$ comme étant le plus petit entier $k$ tel que
 $$
 m \times x = \overline{a_k a_1 a_2 \dots a_{k-1}}
 $$
@@ -165,20 +167,151 @@ $$
 
 \vspace{0.2cm}
 
-il y a deux points à noter dans cette définition : d'une part, on pourrait penser que la longueur d'un nombre tournant de multipliant $m$ est simplement le nombre de chiffres de $x$, mais comme on compte les zéros non significatifs, on peut aussi considérer que $x$ a des zéros à gauche, et ainsi la longueur de $x$ peut être plus grande que le nombre de chiffres de $x$ (voir exemple de $m=10$).
+il y a deux points à noter dans cette définition : d'une part, on pourrait penser que la longueur d'un nombre tournant de facteur $m$ est simplement le nombre de chiffres de $x$, mais comme on compte les zéros non significatifs, on peut aussi considérer que $x$ a des zéros à gauche, et ainsi la longueur de $x$ peut être plus grande que le nombre de chiffres de $x$ (voir exemple de $m=10$).
 
 \vspace{0.2cm}
 
-De plus, on ajoute la condition que $k$ doit être le plus petit entier vérifiant l'égalité car on peut concatenner un nombre tournant plusieurs fois avec lui même, et il restera un nombre tournant.
+De plus, on ajoute la condition que $k$ doit être le plus petit entier vérifiant l'égalité car on peut concaténer un nombre tournant plusieurs fois avec lui même, et il restera un nombre tournant.
 
 \vspace{0.5cm}
 
 La définition d'un nombre $m$-tournant est indépendante de la base utilisée mais est arithmétiquement compliqué à utiliser, une autre définition plus utilisable sera elle bien dépendante de la base, et sera la suivante :
 
-Soit $x, m, b \in \mathbb{N}^*$ avec $b \geq 2$. On dit que $x$ est un nombre tournant de multipliant $m$ dans la base $b$ si
+Soit $x, m, b \in \mathbb{N}^*$ avec $b \geq 2$. On dit que $x$ est un nombre tournant de facteur $m$ dans la base $b$ si
 $$
 x \times m = d \times b^{l-1} + \dfrac{x - d}{b}
 $$
 \indent où $l$ est la longueur de $x$ dans la base $b$, et $d \in \{0, 1, \dots, b-1\}$ est le chiffre des unités de $x$ dans la base $b$.
+
+\section{Caractérisation de la longueur d'un nombre $m$-tournant}
+
+Posons $y = \dfrac{x - d}{b}$, alors $x = b \times y + d$, et on peut réécrire l'égalité de la deuxième définition de la façon suivante :
+\begin{align*}
+    x m = d b^{l-1} + y &\implies (b y + d) m = d b^{l-1} + y \\
+    &\implies b y m + d m = d b^{l-1} + y \\
+    &\implies y (b m - 1) = d (b^{l-1} - m) \\
+    &\implies 0 \equiv d (b^{l-1} - m) \mod (b m - 1) \\
+    &\implies dm \equiv d b^{l-1} \mod (b m - 1) \\
+\end{align*}
+
+% On trouve déjà ici une nouvelle façon de générer des nombres $m$-tournants, $\dfrac{y}{b^{l-1} - m} = \dfrac{d}{bm - 1}$
+
+On aimerait multiplier les deux membres de l'égalité par l'inverse de $d$ modulo $b m - 1$, mais il se peut que $d$ ne soit pas inversible modulo $b m - 1$, c'est à dire que $pgcd(d, b m - 1) \neq 1$.
+Il nous suffit alors de diviser par $\delta := pgcd(d, b m - 1)$, et de considérer $d' := \dfrac{d}{\delta}$ ainsi on aura
+$$
+pgcd(d', \dfrac{b m - 1}{\delta}) = 1
+$$
+d'où $d'$ est inversible modulo $\dfrac{b m - 1}{\delta}$, on arrive à l'égalité
+$$
+d' m \equiv d' b^{l-1} \mod \dfrac{b m - 1}{\delta} \implies m \equiv b^{l-1} \mod \dfrac{b m - 1}{\delta}
+$$
+
+\vspace{0.5cm}
+
+C'est ici qu'on voit pourquoi il y a des exceptions de longueur par exemple pour le chiffre des unités 7 pour le facteur 5, qui a une longueur de 6 au lieu de 42, car $pgcd(7, 10\times 5 - 1) = pgcd(7, 49) = 7 \neq 1$.
+
+Ainsi, on se ramène à trouver les solutions de l'équation
+\begin{align*}    
+    m \equiv b^{l-1} \mod \dfrac{b m - 1}{\delta} &\implies bm \equiv b^l \mod \dfrac{b m - 1}{\delta} \\
+    &\implies bm - 1 \equiv b^l - 1 \mod \dfrac{b m - 1}{\delta} \\
+    &\implies 0 \equiv b^l - 1 \mod \dfrac{b m - 1}{\delta} \text{ car } \dfrac{b m - 1}{\delta} \mid (b m - 1) \\
+    &\implies 1 \equiv b^l \mod \dfrac{b m - 1}{\delta} \\
+\end{align*}
+
+On trouve ainsi que la longueur d'un nombre tournant de facteur $m$ et de chiffre des unités $d$ dans la base $b$ est égale à l'ordre de $b$ modulo $\dfrac{b m - 1}{pgcd(d, b m - 1)}$.
+En posant $N := \dfrac{b m - 1}{pgcd(d, b m - 1)}$, cela revient à dire que la longueur $l = ord(b)$ dans $(\mathbb{Z}/N\mathbb{Z})^\times$.
+
+\vspace{1cm}
+
+\section{Résultats}
+
+À partir de la caractérisation de la longueur d'un nombre $m$-tournant, on peut se poser plusieurs questions.
+
+\begin{itemize}
+    \item Est-ce qu'avoir un modulo plus petit (cas du $d$ non inversible) implique une longueur plus petite ?
+    \item Est-ce qu'il existe une longueur maximale ?
+    \item Est-ce que pour toute longueur il existe un nombre tournant de cette longueur ?
+    \item Est-ce que l'on peut généraliser pour une rotation quelconque et pas seulement une rotation de 1 ?
+    % \item Comment trouver une base qui va minimiser la longueur d'un nombre tournant donné ?
+\end{itemize}
+
+\subsection{Modulo plus petit, longueur plus petite ?}
+
+Soit $N_1 = bm - 1$ et $N_2 = \dfrac{b m - 1}{pgcd(d, b m - 1)}$. On a $N_2 \mid N_1$.
+Soit $l_1$ l'ordre de $b$ modulo $N_1$ et $l_2$ l'ordre de $b$ modulo $N_2$. On a
+\begin{align*}
+    b^{l_1} \equiv 1 \mod N_1 &\implies b^{l_1} \equiv 1 \mod N_2 \text{ car } N_2 \mid N_1 \\
+    &\implies l_2 \mid l_1 \text{ car $l_2$ est l'ordre de $b$ modulo $N_2$} \\
+    &\implies l_2 \leq l_1
+\end{align*}
+
+Ainsi, la présence d'un facteur commun entre $d$ et $bm - 1$ entraîne systématiquement une réduction de la longueur du nombre tournant, celle-ci devenant un diviseur de la longueur maximale possible pour le facteur $m$.
+
+\subsection{Borne inférieure de la longueur ?}
+On a
+\begin{align*}
+    1 \equiv b^l \mod \dfrac{b m - 1}{pgcd(d, b m - 1)} &\implies b^l - 1 \equiv 0 \mod \dfrac{b m - 1}{pgcd(d, b m - 1)} \\
+    &\implies \dfrac{b m - 1}{pgcd(d, b m - 1)} \mid b^l - 1 \\
+    &\implies \dfrac{b m - 1}{pgcd(d, b m - 1)} \leq b^l - 1 \\
+    &\implies l \geq \log_b \left( \dfrac{b m - 1}{pgcd(d, b m - 1)} + 1 \right)
+\end{align*}
+Ainsi, la borne inférieure de la longueur d'un nombre tournant croit logarithmiquement avec le facteur, et il n'existe pas de longueur maximale.
+
+\subsection{Longueur quelconque ?}
+À partir de $0 \equiv d (b^{l-1} - m) \mod (b m - 1)$, il suffit de choisir $m = b^{l-1}$ pour que l'égalité soit vérifiée, et ainsi il existe un nombre tournant de longueur $l$ pour tout $l \in \mathbb{N}^*$.
+
+\subsection{Rotation quelconque ?}
+On peut définir un nombre tournant de facteur $m$ et de rotation $r$ de la façon suivante :
+Soit $x, m, r, b \in \mathbb{N}^*$ avec $b \geq 2$. On dit que $x$ est un nombre tournant de facteur $m$ et de rotation $r$ dans la base $b$ si
+$$
+x \times m = d \times b^{l-r} + \dfrac{x - d}{b^r}
+$$
+\indent où $l$ est la longueur de $x$ dans la base $b$, et $d \in \{0, 1, \dots, b^r-1\}$ est le bloc de chiffres qui ira devant de $x$ dans la base $b$.
+
+Avec cette définition, on peut suivre les mêmes étapes que pour la rotation de 1.
+
+$$
+y = \dfrac{x - d}{b^r} \implies x = b^r y + d
+$$
+
+\begin{align*}
+    x m = d b^{l-r} + y &\implies (b^r y + d) m = d b^{l-r} + y \\
+    &\implies b^r y m + d m = d b^{l-r} + y \\
+    &\implies y (b^r m - 1) = d (b^{l-r} - m) \\
+    &\implies 0 \equiv d (b^{l-r} - m) \mod (b^r m - 1) \\
+    &\implies dm \equiv d b^{l-r} \mod (b^r m - 1) \\
+\end{align*}
+
+On pose $\delta = pgcd(d, b^r m - 1)$, d'où
+\begin{align*}
+    m \equiv b^{l-r} \mod \dfrac{b^r m - 1}{\delta} &\implies b^r m \equiv b^l \mod \dfrac{b^r m - 1}{\delta} \\
+    &\implies b^r m - 1 \equiv b^l - 1 \mod \dfrac{b^r m - 1}{\delta} \\
+    &\implies 0 \equiv b^l - 1 \mod \dfrac{b^r m - 1}{\delta} \text{ car } \dfrac{b^r m - 1}{\delta} \mid (b^r m - 1) \\
+    &\implies 1 \equiv b^l \mod \dfrac{b^r m - 1}{\delta} \\
+\end{align*}
+
+Ainsi, la longueur d'un nombre tournant de facteur $m$ et de rotation $r$ dans la base $b$ est égale à l'ordre de $b$ modulo $\dfrac{b^r m - 1}{pgcd(d, b^r m - 1)}$.
+En posant $N := \dfrac{b^r m - 1}{pgcd(d, b^r m - 1)}$, cela revient à dire que la longueur $l = ord(b)$ dans $(\mathbb{Z}/N\mathbb{Z})^\times$.
+
+% \subsection{Base qui minimise la longueur ?}
+
+% Étant donné un facteur $m$, un chiffre des unités $d$ et une rotation $r$, comment trouver la base $b$ qui minimise la longueur d'un nombre $m$-tournant de chiffre des unités $d$ et de rotation $r$ ?
+
+\vspace{1cm}
+
+\section{Perspectives}
+
+Les résultats établis dans ce rapport soulèvent plusieurs axes de réflexion, tant sur la généralisation de la structure algébrique étudiée que sur le contrôle des longueurs.
+
+\vspace{1cm}
+
+\subsection{Généralisation aux anneaux de polynômes}
+
+Le mécanisme arithmétique de l'écriture en base $b$ présente une analogie structurelle forte avec l'évaluation polynomiale.
+$$
+x = a_1 b^l + a_2 b^{l-1} + \dots + a_l b^0 \quad \text{et} \quad P(X) = a_1 X^l + a_2 X^{l-1} + \dots + a_l
+$$
+Une extension naturelle de ce problème consisterait à remplacer les entiers par des polynômes appartenant à l'anneau $\mathbb{F}_q[X]$,
+où $\mathbb{F}_q$ est un corps fini. L'opération de permutation circulaire des coefficients se ramènerait alors à l'étude de l'ordre multiplicatif de $X$ dans l'anneau quotient $\mathbb{F}_q[X]/(P)$.
 
 \end{document}
